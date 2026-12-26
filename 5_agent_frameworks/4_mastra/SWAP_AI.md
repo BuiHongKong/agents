@@ -1,6 +1,6 @@
 # Pointing this day at a different model
 
-Mastra resolves models through the Vercel AI SDK, so the `model` field takes a `provider/model` routing string. We use `"openai/gpt-5.4-mini"`, which picks OpenAI and reads `OPENAI_API_KEY` from your `.env`. To run against any OpenAI-compatible endpoint instead (OpenRouter, a local server, a gateway), build a provider with a `baseURL` and pass the resulting model instance to the agent.
+Mastra resolves models through the Vercel AI SDK, so the `model` field takes a `provider/model` routing string. We use `"openai/gpt-6-luna"`, which picks OpenAI and reads `OPENAI_API_KEY` from your `.env`. To run against any OpenAI-compatible endpoint instead (OpenRouter, a local server, a gateway), build a provider with a `baseURL` and pass the resulting model instance to the agent.
 
 Install the provider in this folder (it is already a dependency, so this is usually a no-op):
 
@@ -21,7 +21,7 @@ const provider = createOpenAI({
 const worker = new Agent({
   name: "Worker",
   instructions: INSTRUCTIONS,
-  model: provider("gpt-5.4-mini"), // instead of the "openai/gpt-5.4-mini" string
+  model: provider("gpt-6-luna"), // instead of the "openai/gpt-6-luna" string
   tools: { ...boardTools, ...(await filesystem.listTools()) },
 });
 ```

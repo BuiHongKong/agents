@@ -23,7 +23,7 @@ This is the one TypeScript day, and it runs differently from the Python notebook
         </td>
         <td>
             <h2 style="color:#00bfff;">The Mastra docs</h2>
-            <span style="color:#00bfff;">The docs live at <a href="https://mastra.ai/docs">mastra.ai/docs</a>. Mastra sits on top of the Vercel AI SDK, so a model is named with a <code>provider/model</code> routing string and you can reach dozens of providers the same way. It reached 1.0 in January 2026 and moves fast, so we pin the version (<code>@mastra/core</code> 1.42 here) and treat older blog posts with care. Two shapes to know: the model is a string like <code>openai/gpt-5.4-mini</code>, and an <code>Agent</code> is built from a name, its <code>instructions</code> and that model.</span>
+            <span style="color:#00bfff;">The docs live at <a href="https://mastra.ai/docs">mastra.ai/docs</a>. Mastra sits on top of the Vercel AI SDK, so a model is named with a <code>provider/model</code> routing string and you can reach dozens of providers the same way. It reached 1.0 in January 2026 and moves fast, so we pin the version (<code>@mastra/core</code> 1.42 here) and treat older blog posts with care. Two shapes to know: the model is a string like <code>openai/gpt-6-luna</code>, and an <code>Agent</code> is built from a name, its <code>instructions</code> and that model.</span>
         </td>
     </tr>
 </table>
@@ -51,7 +51,7 @@ Then open `tools.ts`. It holds the three board tools, written the Mastra way wit
 
 ## Step 1: Create the agent
 
-Open `step1.ts`. In Mastra an agent is an `Agent`: a name, `instructions` (its system prompt), and a model. The model is the routing string `openai/gpt-5.4-mini`, resolved through the Vercel AI SDK, which picks OpenAI and reads `OPENAI_API_KEY` from the environment. Nothing runs yet; we just build it.
+Open `step1.ts`. In Mastra an agent is an `Agent`: a name, `instructions` (its system prompt), and a model. The model is the routing string `openai/gpt-6-luna`, resolved through the Vercel AI SDK, which picks OpenAI and reads `OPENAI_API_KEY` from the environment. Nothing runs yet; we just build it.
 
 ```bash
 npm run step1

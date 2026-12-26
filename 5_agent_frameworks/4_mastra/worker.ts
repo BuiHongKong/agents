@@ -68,7 +68,7 @@ const worker = new Agent({
   id: "worker",
   name: "Worker",
   instructions: INSTRUCTIONS,
-  model: "openai/" + (process.env.WORKER_MODEL ?? "gpt-5.4-mini"),
+  model: "openai/" + (process.env.WORKER_MODEL ?? "gpt-6-luna"),
   tools: { ...boardTools, ...(await filesystem.listTools()) },
 });
 

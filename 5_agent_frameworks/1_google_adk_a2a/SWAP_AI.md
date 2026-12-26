@@ -14,7 +14,7 @@ Then wrap the model. In `task_worker/agent.py`, swap the model string for a `Lit
 from google.adk.models.lite_llm import LiteLlm
 
 root_agent = LlmAgent(
-    model=LiteLlm(model="openai/gpt-5.4-mini"),   # any LiteLLM model string
+    model=LiteLlm(model="openai/gpt-6-luna"),   # any LiteLLM model string
     name="task_worker",
     description="Works one task from the SQLite board using its files.",
     instruction=...,        # unchanged
@@ -22,7 +22,7 @@ root_agent = LlmAgent(
 )
 ```
 
-The `openai/` prefix tells LiteLLM to use the OpenAI chat protocol. With `OPENAI_API_KEY` in your `.env`, `openai/gpt-5.4-mini` works with no further configuration.
+The `openai/` prefix tells LiteLLM to use the OpenAI chat protocol. With `OPENAI_API_KEY` in your `.env`, `openai/gpt-6-luna` works with no further configuration.
 
 For a custom endpoint such as OpenRouter, pass `api_base` and `api_key`:
 
@@ -30,7 +30,7 @@ For a custom endpoint such as OpenRouter, pass `api_base` and `api_key`:
 import os
 
 model = LiteLlm(
-    model="openai/gpt-5.4-mini",
+    model="openai/gpt-6-luna",
     api_base="https://openrouter.ai/api/v1",
     api_key=os.environ["OPENROUTER_API_KEY"],
 )

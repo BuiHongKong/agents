@@ -25,7 +25,7 @@ const boardAgent = new Agent({
   id: "board-agent",
   name: "Board Agent",
   instructions: "You help manage a shared todo board.",
-  model: "openai/gpt-5.4-mini",
+  model: "openai/gpt-6-luna",
   tools: { showTodos, completeTask },
 });
 

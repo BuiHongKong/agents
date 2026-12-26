@@ -1,6 +1,6 @@
 # Pointing this day at a different model
 
-This day has two workers, `maf_worker.py` and `agno_worker.py`. Both default to OpenAI's `gpt-5.4-mini`, read from the `WORKER_MODEL` environment variable, so the quickest swap to another OpenAI model is to set it for a run, for example `WORKER_MODEL=gpt-5.4 uv run maf_worker.py`. To use a different provider or any OpenAI-compatible endpoint (OpenRouter, a local server, and so on), each framework reaches its model in one place; change it in whichever worker you are running.
+This day has two workers, `maf_worker.py` and `agno_worker.py`. Both default to OpenAI's `gpt-6-luna`, read from the `WORKER_MODEL` environment variable, so the quickest swap to another OpenAI model is to set it for a run, for example `WORKER_MODEL=<model-id> uv run maf_worker.py`. To use a different provider or any OpenAI-compatible endpoint (OpenRouter, a local server, and so on), each framework reaches its model in one place; change it in whichever worker you are running.
 
 ## Microsoft Agent Framework
 
@@ -10,7 +10,7 @@ MAF reaches the model through a chat client, and this day uses `OpenAIChatClient
 from agent_framework.openai import OpenAIChatClient
 
 client = OpenAIChatClient(
-    model="gpt-5.4-mini",
+    model="gpt-6-luna",
     base_url="https://openrouter.ai/api/v1",      # or http://localhost:11434/v1 for Ollama
     api_key=os.environ["OPENROUTER_API_KEY"],     # any non-empty string for a local server
 )
@@ -26,7 +26,7 @@ Agno calls OpenAI through `OpenAIChat`; for any other OpenAI-compatible endpoint
 from agno.models.openai.like import OpenAILike
 
 model = OpenAILike(
-    id="gpt-5.4-mini",
+    id="gpt-6-luna",
     base_url="https://openrouter.ai/api/v1",      # or http://localhost:11434/v1 for Ollama
     api_key=os.environ["OPENROUTER_API_KEY"],     # any non-empty string for a local server
 )

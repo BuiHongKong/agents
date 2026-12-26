@@ -4,13 +4,13 @@ The agent loop uses two models: one for the Google ADK orchestrator agent, which
 
 ```python
 ORCHESTRATOR_MODEL = os.environ.get("ORCHESTRATOR_MODEL", "gemini-3.5-flash")  # cheaper: gemini-3.1-flash-lite
-WORKER_MODEL = os.environ.get("WORKER_MODEL", "gpt-5.5")  # cheaper: gpt-5.4-mini
+WORKER_MODEL = os.environ.get("WORKER_MODEL", "gpt-6-luna")
 ```
 
-The defaults are the larger models, for the best-looking arcade. To run cheaply, change the two strings to the lighter ones in the comments. You can also override either one for a single run without editing the file:
+The orchestrator default is the larger Gemini model. To run that side more cheaply, change it to the lighter model in the comment. You can also override either model for a single run without editing the file:
 
 ```bash
-ORCHESTRATOR_MODEL=gemini-3.1-flash-lite WORKER_MODEL=gpt-5.4-mini uv run agent_loop.py
+ORCHESTRATOR_MODEL=gemini-3.1-flash-lite uv run agent_loop.py
 ```
 
 The orchestrator passes `WORKER_MODEL` to each worker through the environment, so every worker uses the model you choose here. Run a worker on its own (the Day 2 to 4 demo, with no arguments) and it falls back to its own committed model, so the standalone days are unaffected.

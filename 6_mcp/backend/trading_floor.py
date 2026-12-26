@@ -20,15 +20,15 @@ lastnames = ["Patience", "Bold", "Systematic", "Crypto"]
 
 if USE_MANY_MODELS:
     model_names = [
-        "gpt-5.5",
+        "gpt-6-luna",
         "deepseek-v4-flash",
         "gemini-3.5-flash",
         "grok-4.3",
     ]
-    short_model_names = ["GPT 5.5", "DeepSeek V4", "Gemini 3.5 Flash", "Grok 4.3"]
+    short_model_names = ["GPT-6 Luna", "DeepSeek V4", "Gemini 3.5 Flash", "Grok 4.3"]
 else:
-    model_names = ["gpt-5.4-mini"] * 4
-    short_model_names = ["GPT 5.4 mini"] * 4
+    model_names = ["gpt-6-luna"] * 4
+    short_model_names = ["GPT-6 Luna"] * 4
 
 
 def create_traders() -> List[Trader]:

@@ -21,7 +21,7 @@ lastnames = ["Patience", "Bold", "Systematic", "Crypto"]
 if USE_MANY_MODELS:
     model_names = [
         "gpt-6-luna",
-        "deepseek-v4-flash",
+        "deepseek-flash",
         "gemini-3.5-flash",
         "grok-4.3",
     ]
